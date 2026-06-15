@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Brew Lab | Café Boutique & Espace Coworking</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brew: {
+                            dark: '#1c1512',   /* Noir chaud / Espresso profond */
+                            earth: '#362a24',  /* Marron terre de sienne */
+                            gold: '#c6a664',   /* Laiton / Doré de la photo */
+                            cream: '#fbf9f6',  /* Blanc crème chaud */
+                            clay: '#8c7667'    /* Taupe doux */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #fbf9f6; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-brew-dark antialiased pb-24 md:pb-0">
+
+    <div id="toast-container" class="fixed bottom-24 md:bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm w-full px-4 md:px-0"></div>
+
+    <header class="fixed top-0 left-0 right-0 z-40 bg-brew-dark/95 backdrop-blur-md border-b border-white/5 text-white transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            
+            <a href="#" class="font-serif text-xl tracking-widest text-white flex items-center gap-2">
+                LE BREW <span class="text-brew-gold font-light italic">LAB</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center space-x-10 text-[11px] font-semibold tracking-[0.2em] text-white/70 uppercase">
+                <a href="#concept" class="hover:text-brew-gold transition-colors tracking-widest">Concept</a>
+                <a href="#menu" class="hover:text-brew-gold transition-colors tracking-widest">Le Menu</a>
+                <a href="#about" class="hover:text-brew-gold transition-colors tracking-widest">L'Espace</a>
+                <a href="#contact" class="hover:text-brew-gold transition-colors tracking-widest">Contact</a>
+            </nav>
+            
+            <div class="hidden md:block">
+                <button onclick="openModal()" class="border border-brew-gold/60 hover:border-brew-gold text-brew-gold px-5 py-2.5 rounded-none text-[10px] font-bold tracking-[0.15em] uppercase transition-all bg-transparent hover:bg-brew-gold/5">
+                    Commander en ligne
+                </button>
+            </div>
+            
+            <button class="md:hidden text-white" onclick="toggleMobileNav()">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="relative h-screen flex items-center justify-center overflow-hidden bg-brew-dark">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1920&q=80" alt="Le Brew Lab Façade" class="w-full h-full object-cover object-center opacity-40 mix-blend-luminosity scale-105 animate-[pulse_8s_infinite_alternate]">
+            <div class="absolute inset-0 bg-gradient-to-t from-brew-dark via-brew-dark/60 to-brew-dark/80"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center text-white space-y-8 pt-16">
+            <span class="text-brew-gold text-xs font-bold tracking-[0.3em] uppercase block">Mermoz, Dakar</span>
+            <h1 class="text-4xl md:text-6xl font-serif font-light tracking-tight leading-[1.15]">
+                L'art de l'extraction, <br><span class="italic font-normal text-brew-gold">l'élégance du calme</span>.
+            </h1>
+            <div class="w-12 h-[1px] bg-brew-gold mx-auto my-6"></div>
+            <p class="text-stone-300 font-light text-sm md:text-base max-w-xl mx-auto leading-relaxed tracking-wide">
+                Un sanctuaire pensé pour les passionnés de grands crus de café et les esprits créatifs. Installez-vous, connectez-vous, savourez.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 pt-4">
+                <a href="#menu" class="bg-brew-gold hover:bg-brew-gold/90 text-brew-dark px-8 py-3.5 text-[11px] font-bold tracking-widest uppercase transition-all">
+                    Explorer la carte
+                </a>
+                <button onclick="openModal()" class="bg-white/5 hover:bg-white/10 text-white border border-white/20 px-8 py-3.5 text-[11px] font-bold tracking-widest uppercase transition-all backdrop-blur-sm">
+                    Click & Collect
+                </button>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-white/30 text-[10px] tracking-[0.2em] uppercase flex flex-col items-center gap-2">
+            <span>Découvrir</span>
+            <div class="w-[1px] h-8 bg-white/20 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1/2 bg-brew-gold animate-[infinite_scroll_2s_ease-in-out]"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="concept" class="py-24 px-6 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <div class="space-y-6">
+            <span class="text-brew-gold text-[10px] font-bold tracking-[0.2em] uppercase block">Sourcing Direct</span>
+            <h2 class="text-3xl md:text-4xl font-serif tracking-tight text-brew-dark">Zéro intermédiaire, <br><span class="italic font-normal text-brew-clay">juste l'excellence</span>.</h2>
+            <p class="text-brew-earth/80 text-sm leading-relaxed font-light">
+                Chaque grain extrait au comptoir provient de coopératives éthiques choisies rigoureusement. De la mouture à la minute jusqu'à l'ajustement millimétré de la température de l'eau filtrée par osmose, nous honorons le travail de la terre dans chaque tasse.
+            </p>
+        </div>
+        <div class="border border-brew-gold/20 p-3 bg-white shadow-xl">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80" alt="Barista Art" class="w-full h-72 object-cover">
+        </div>
+    </section>
+
+    <section id="menu" class="py-24 bg-white border-y border-stone-100">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-lg mx-auto mb-16 space-y-3">
+                <span class="text-brew-gold text-[10px] font-bold tracking-[0.2em] uppercase block">La Carte du Chef</span>
+                <h2 class="text-3xl font-serif tracking-tight">Au Comptoir Aujourd'hui</h2>
+                <div class="w-8 h-[1px] bg-brew-gold mx-auto mt-4"></div>
+            </div>
+
+            <div class="flex justify-center overflow-x-auto no-scrollbar gap-8 mb-12 border-b border-stone-100 pb-4 text-xs font-medium">
+                <button onclick="filterMenu('all')" id="btn-all" class="filter-btn text-brew-dark font-bold border-b-2 border-brew-dark pb-4 -mb-5 transition-all">Tout le menu</button>
+                <button onclick="filterMenu('cafe')" id="btn-cafe" class="filter-btn text-stone-400 border-b-2 border-transparent pb-4 -mb-5 hover:text-brew-dark transition-all">Cafés de Spécialité</button>
+                <button onclick="filterMenu('boisson')" id="btn-boisson" class="filter-btn text-stone-400 border-b-2 border-transparent pb-4 -mb-5 hover:text-brew-dark transition-all">Infusions Fraîches</button>
+                <button onclick="filterMenu('food')" id="btn-food" class="filter-btn text-stone-400 border-b-2 border-transparent pb-4 -mb-5 hover:text-brew-dark transition-all">Snacking Artisanal</button>
+            </div>
+
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 pt-4"></div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-brew-cream">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            <div class="lg:col-span-5 space-y-6">
+                <span class="text-brew-gold text-[10px] font-bold tracking-[0.2em] uppercase block">L'Environnement</span>
+                <h2 class="text-3xl md:text-4xl font-serif tracking-tight text-brew-dark">Un havre pensé pour la création.</h2>
+                <p class="text-brew-earth/80 text-sm leading-relaxed font-light">
+                    Meubles au design épuré, isolation acoustique haut de gamme, climatisation régulée et lumière naturelle abondante. Tout a été calibré pour offrir une bulle de concentration optimale à nos professionnels et créatifs.
+                </p>
+                <div class="space-y-3 pt-2 text-xs font-medium text-brew-earth/90">
+                    <div class="flex items-center gap-3">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brew-gold"></span>
+                        <span>Fibre optique symétrique dédiée (Gratuit)</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brew-gold"></span>
+                        <span>Prises de courant intégrées sous chaque table</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-12 gap-4">
+                <div class="col-span-7 mt-6">
+                    <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=600&q=80" alt="Espace Travail" class="w-full h-80 object-cover shadow-2xl">
+                </div>
+                <div class="col-span-5">
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=400&q=80" alt="Café d'Exception" class="w-full h-56 object-cover shadow-xl mb-4">
+                    <div class="bg-brew-dark p-6 text-white space-y-2">
+                        <h4 class="font-serif text-brew-gold text-lg">7.30 AM</h4>
+                        <p class="text-[10px] text-stone-400 tracking-wider uppercase">Lancement des moulins à grains chauds.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16">
+        <div class="lg:col-span-7 space-y-8">
+            <div>
+                <span class="text-brew-gold text-[10px] font-bold tracking-[0.2em] uppercase block mb-2">Réservations & Événements</span>
+                <h2 class="text-3xl font-serif tracking-tight text-brew-dark">Une demande particulière ?</h2>
+            </div>
+            <form id="contact-form" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <input type="text" placeholder="Nom complet" class="w-full bg-white border border-stone-200 focus:border-brew-gold rounded-none px-4 py-3.5 text-xs focus:outline-none transition-all" required>
+                    <input type="tel" oninput="this.value = this.value.replace(/[^0-9+ ]/g, '')" placeholder="Téléphone" class="w-full bg-white border border-stone-200 focus:border-brew-gold rounded-none px-4 py-3.5 text-xs focus:outline-none transition-all" required>
+                </div>
+                <input type="email" placeholder="Adresse email" class="w-full bg-white border border-stone-200 focus:border-brew-gold rounded-none px-4 py-3.5 text-xs focus:outline-none transition-all" required>
+                <textarea rows="4" placeholder="Votre message ou projet de privatisation..." class="w-full bg-white border border-stone-200 focus:border-brew-gold rounded-none px-4 py-3.5 text-xs focus:outline-none transition-all" required></textarea>
+                <button type="submit" class="bg-brew-dark hover:bg-brew-earth text-white font-bold tracking-widest px-8 py-3.5 text-[11px] uppercase transition-all">
+                    Envoyer la demande
+                </button>
+            </form>
+        </div>
+        
+        <div class="lg:col-span-5 bg-brew-dark p-10 text-white flex flex-col justify-between space-y-12">
+            <div class="space-y-6">
+                <h3 class="font-serif text-brew-gold text-xl">Le Labo</h3>
+                <div class="space-y-4 text-xs text-stone-300 font-light tracking-wide">
+                    <p class="flex items-center gap-3">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-brew-gold"></i>
+                        <span>Rue de Mermoz, Dakar, Sénégal</span>
+                    </p>
+                    <p class="flex items-center gap-3">
+                        <i data-lucide="phone" class="w-4 h-4 text-brew-gold"></i>
+                        <span>+221 33 822 11 22</span>
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-6 text-xs text-stone-400 space-y-2 font-light">
+                <p class="font-medium text-brew-gold uppercase tracking-wider text-[10px] mb-1">Horaires de service</p>
+                <p class="flex justify-between"><span>Lundi au Samedi</span> <span class="text-stone-200">07h30 — 20h00</span></p>
+                <p class="flex justify-between"><span>Dimanche (Brunch)</span> <span class="text-stone-200">09h00 — 16h00</span></p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brew-dark border-t border-white/5 py-12 text-center text-[11px] tracking-widest uppercase text-stone-500">
+        <p>&copy; 2026 Le Brew Lab. Épicuriens avant tout.</p>
+    </footer>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-brew-dark border-t border-white/5 px-8 py-3 z-40 flex justify-between items-center md:hidden shadow-2xl">
+        <a href="#" class="flex flex-col items-center text-brew-gold">
+            <i data-lucide="coffee" class="w-4 h-4"></i>
+            <span class="text-[9px] uppercase tracking-widest mt-1">Salon</span>
+        </a>
+        <a href="#menu" class="flex flex-col items-center text-stone-400 hover:text-white">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span class="text-[9px] uppercase tracking-widest mt-1">Carte</span>
+        </a>
+        <button onclick="openModal()" class="bg-brew-gold text-brew-dark p-3 rounded-full -translate-y-5 shadow-xl transition-all">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+        </button>
+        <a href="#about" class="flex flex-col items-center text-stone-400 hover:text-white">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span class="text-[9px] uppercase tracking-widest mt-1">Espace</span>
+        </a>
+        <a href="#contact" class="flex flex-col items-center text-stone-400 hover:text-white">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span class="text-[9px] uppercase tracking-widest mt-1">Contact</span>
+        </a>
+    </div>
+
+    <div id="booking-modal" class="fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-4 hidden">
+        <div class="absolute inset-0 bg-brew-dark/60 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="relative bg-white w-full md:max-w-md md:rounded-none rounded-t-2xl p-8 space-y-6 shadow-2xl z-10 border border-stone-100">
+            <div class="flex justify-between items-center border-b border-stone-100 pb-4">
+                <h3 class="font-serif text-lg text-brew-dark">Commande instantanée</h3>
+                <button onclick="closeModal()" class="text-stone-400 hover:text-stone-600 text-sm">✕</button>
+            </div>
+            <form id="booking-form" class="space-y-4">
+                <div>
+                    <label class="block text-[9px] font-bold tracking-wider text-stone-400 uppercase mb-1.5">Sélectionner la formule</label>
+                    <select class="w-full bg-brew-cream border border-stone-200 rounded-none px-4 py-3 text-xs focus:outline-none focus:border-brew-gold">
+                        <option>Velvet Latte + Cookie Signature</option>
+                        <option>Espresso Double Espresso + Croissant pur beurre</option>
+                        <option>Cold Brew Infusé + Club Poulet Pesto</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[9px] font-bold tracking-wider text-stone-400 uppercase mb-1.5">Heure estimée de récupération</label>
+                    <input type="time" class="w-full bg-brew-cream border border-stone-200 rounded-none px-4 py-3 text-xs focus:outline-none focus:border-brew-gold" value="12:00" required>
+                </div>
+                <div class="space-y-2">
+                    <label class="block text-[9px] font-bold tracking-wider text-stone-400 uppercase mb-1.5">Vos identifiants de retrait</label>
+                    <input type="text" placeholder="Votre nom complet" class="w-full bg-brew-cream border border-stone-200 rounded-none px-4 py-3 text-xs focus:outline-none focus:border-brew-gold" required>
+                    <input type="tel" oninput="this.value = this.value.replace(/[^0-9+ ]/g, '')" placeholder="Numéro de téléphone" class="w-full bg-brew-cream border border-stone-200 rounded-none px-4 py-3 text-xs focus:outline-none focus:border-brew-gold" required>
+                </div>
+                <button type="submit" class="w-full bg-brew-dark hover:bg-brew-earth text-white font-bold py-3.5 text-xs tracking-widest uppercase transition-all pt-4">
+                    Valider et réserver
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const menuItems = [
+            { id: 1, title: "Le Velvet Latte", category: "cafe", price: "2.500 F CFA", desc: "Shot d'espresso éthiopien, micro-mousse crémeuse, notes de cacao.", img: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=500&q=80" },
+            { id: 2, title: "Espresso Double Origine", category: "cafe", price: "1.500 F CFA", desc: "Extraction serrée de grains de haute altitude, acidité maîtrisée.", img: "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=500&q=80" },
+            { id: 3, title: "Cold Brew Infusé", category: "boisson", price: "2.200 F CFA", desc: "Infusion lente à froid de 18 heures pour un profil doux et fruité.", img: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=500&q=80" },
+            { id: 4, title: "Thé Glacé Hibiscus Menthe", category: "boisson", price: "1.800 F CFA", desc: "Bissap blanc infusé à la minute, feuilles de menthe poivrée fraîches.", img: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=500&q=80" },
+            { id: 5, title: "Club Poulet & Pesto Frais", category: "food", price: "3.800 F CFA", desc: "Pain artisanal toasté, poulet braisé, fines lamelles d'avocat.", img: "https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=500&q=80" },
+            { id: 6, title: "Cookie Chunky Signature", category: "food", price: "1.500 F CFA", desc: "Cuit sur place chaque matin, pépites de chocolat noir 70% et fleur de sel.", img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = "bg-brew-dark text-white border border-white/10 px-5 py-4 rounded-none shadow-2xl text-xs flex justify-between items-center transition-all duration-300 opacity-0 translate-y-2";
+            toast.innerHTML = `<span class="tracking-wide">${message}</span><button class="ml-4 text-brew-gold hover:text-white">✕</button>`;
+
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.remove('opacity-0', 'translate-y-2'), 10);
+
+            toast.querySelector('button').addEventListener('click', () => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            });
+
+            setTimeout(() => { if (toast.parentNode) { toast.classList.add('opacity-0'); setTimeout(() => toast.remove(), 300); } }, 4000);
+        }
+
+        function displayMenuItems(items) {
+            const menuGrid = document.getElementById('menu-grid');
+            if(!menuGrid) return;
+
+            menuGrid.innerHTML = items.map(item => `
+                <div class="group flex flex-col justify-between border-b border-stone-100 pb-8">
+                    <div class="overflow-hidden bg-stone-100 aspect-[16/10] mb-4 relative">
+                        <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between space-y-3">
+                        <div>
+                            <div class="flex justify-between items-baseline gap-4">
+                                <h3 class="font-serif text-base text-brew-dark group-hover:text-brew-gold transition-colors">${item.title}</h3>
+                                <span class="text-brew-dark font-medium text-xs whitespace-nowrap tracking-wide">${item.price}</span>
+                            </div>
+                            <p class="text-stone-500 text-xs font-light mt-1.5 leading-relaxed">${item.desc}</p>
+                        </div>
+                        <button onclick="showToast('🛒 ${item.title} ajouté au panier')" class="w-fit text-brew-gold hover:text-brew-dark text-[10px] font-bold tracking-widest uppercase transition-colors flex items-center gap-1.5 pt-1">
+                            <i data-lucide="plus" class="w-3 h-3"></i><span>Ajouter à la commande</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function filterMenu(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('text-brew-dark', 'font-bold', 'border-brew-dark');
+                btn.classList.add('text-stone-400', 'border-transparent');
+            });
+
+            const activeBtn = event.target;
+            if(activeBtn && activeBtn.classList.contains('filter-btn')) {
+                activeBtn.classList.remove('text-stone-400', 'border-transparent');
+                activeBtn.classList.add('text-brew-dark', 'font-bold', 'border-brew-dark');
+            }
+
+            if (category === 'all') displayMenuItems(menuItems);
+            else displayMenuItems(menuItems.filter(item => item.category === category));
+        }
+
+        function openModal() {
+            document.getElementById('booking-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            displayMenuItems(menuItems);
+            lucide.createIcons();
+
+            document.getElementById('booking-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                showToast('✨ Demande reçue. Votre café sera prêt à l\'heure indiquée.');
+                closeModal();
+                e.target.reset();
+            });
+
+            document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                showToast('📩 Votre message a été transmis à la conciergerie du Lab.');
+                e.target.reset();
+            });
+        });
+    </script>
+</body>
+</html>
